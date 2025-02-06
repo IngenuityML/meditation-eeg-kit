@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meditation-eeg-kit"
+version = "0.1.0.dev0"
+description = "Audited, explainable EEG tables for OpenNeuro ds001787"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+preprocessing = ["mne>=1.6", "scipy>=1.11", "scikit-learn>=1.4"]
+dev = ["pytest>=8", "ruff>=0.9", "build>=1.2", "twine>=6"]
+
+[project.scripts]
+meditation-eeg-kit = "meditation_eeg_kit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meditation_eeg_kit"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

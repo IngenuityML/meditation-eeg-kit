@@ -1,0 +1,4 @@
+A license for the package source code has not been selected.
+Do not infer a source-code license from the upstream dataset license.
+The upstream ds001787 dataset declares CC0. Preserve upstream attribution
+and verify redistribution requirements before bundling any derived data.
