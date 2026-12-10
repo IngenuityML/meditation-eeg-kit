@@ -1,0 +1,61 @@
+{
+  "dataset": "OpenNeuro ds001787",
+  "dataset_version": "1.1.1",
+  "dataset_doi": "10.18112/openneuro.ds001787.v1.1.1",
+  "dataset_license": "CC0",
+  "dataset_authors": [
+    "Arnaud Delorme",
+    "Tracy Brandmeyer"
+  ],
+  "prepared_table_version": "corrected-v2",
+  "prepared_rows": 748,
+  "default_features": 128,
+  "other_predictors_in_source_table": [
+    "midline_theta",
+    "sensorimotor_alpha"
+  ],
+  "target": {
+    "name": "self-reported state dominance",
+    "0": "meditation rating greater than mind-wandering rating",
+    "1": "mind-wandering rating greater than meditation rating",
+    "ties": "excluded",
+    "class_counts": {
+      "0": 459,
+      "1": 289
+    }
+  },
+  "feature_definition": {
+    "values": "log10 mean Morlet wavelet power in microvolt squared",
+    "theta_hz": [
+      4.0,
+      7.0
+    ],
+    "alpha_hz": [
+      9.0,
+      11.0
+    ],
+    "epoch_seconds_before_probe": [
+      -10.05,
+      -0.05
+    ],
+    "filter": "6th-order causal Butterworth high-pass at 2 Hz with 30-second warmup",
+    "wavelet": "Morlet, published log-frequency grid subset, linear cycle approximation",
+    "boundary": "2-second reflection of pre-probe epoch, trimmed after transform",
+    "artifact_handling": "Previously reviewed recording-level ICA adaptation using full recordings"
+  },
+  "fixed_personal_calibration_assignment": {
+    "rows": {
+      "train": 287,
+      "test": 133
+    },
+    "identity_groups": 13,
+    "scope": "Later intervals for identities represented in calibration data",
+    "limitation": "Exploratory repeated-cohort benchmark, not new-identity or prospective evaluation"
+  },
+  "sha256": {
+    "predictors.csv": "b7f772ae240c313732b7bf4bf8064b764529cd1bca2a7cb8ffebb830758974c5",
+    "labels.csv": "99d9f9ad75ca74563fbbbbe96c029cb18ba42e2a1f8093e4461426df7f405421",
+    "metadata.csv": "20748d6b239a3d40454c803c5eb9fb1ae4298e2af663a7a74800b67045346e46",
+    "personal_calibration_split.csv": "a1b3835a24772f9c0e170a7aff896a6c77a83706f8b00c37fd8f8f1885c4b583"
+  }
+}

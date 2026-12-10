@@ -7,4 +7,6 @@ dist/
 build/
 *.egg-info/
 data/
+!src/meditation_eeg_kit/data/
+!src/meditation_eeg_kit/data/**
 outputs/

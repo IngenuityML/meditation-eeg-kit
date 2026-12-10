@@ -1,6 +1,8 @@
 """We load validated prepared ds001787 tables without processing raw EEG."""
 
 import re
+from importlib.resources import files
+from importlib.resources.abc import Traversable
 from pathlib import Path
 
 import numpy as np
@@ -11,16 +13,20 @@ from .exceptions import DatasetValidationError
 from .types import DatasetBundle
 
 
-def read_table(path: Path) -> pd.DataFrame:
+def read_table(path: Path | Traversable) -> pd.DataFrame:
     """We require unique nonmissing probe identifiers in a prepared table.
 
     Args:
-        path: Prepared CSV file to read.
+        path: Prepared CSV file or package resource to read.
 
     Returns:
         Table indexed by its original probe identifiers.
     """
-    table = pd.read_csv(path)
+    if isinstance(path, Path):
+        table = pd.read_csv(path)
+    else:
+        with path.open("rb") as stream:
+            table = pd.read_csv(stream)
     if "probe_id" not in table or table.probe_id.isna().any():
         raise DatasetValidationError(f"Missing probe identifiers: {path.name}")
     if table.probe_id.duplicated().any():
@@ -67,14 +73,16 @@ def describe_feature(source: str) -> dict[str, str]:
 
 
 def load_dataset(
-    prepared_path: str | Path,
+    prepared_path: str | Path | None = None,
     *,
     feature_set: str = "electrodes",
 ) -> DatasetBundle:
     """We expose an instructor-prepared bundle as explainable student tables.
 
     Args:
-        prepared_path: Directory with predictors, labels and metadata CSVs.
+        prepared_path: Optional directory with predictor, label and metadata
+            CSVs. When omitted, we load the prepared ds001787 data included
+            in the package.
         feature_set: Electrode bands, alpha only, or anatomical_regions.
 
     Returns:
@@ -91,7 +99,26 @@ def load_dataset(
     """
     if feature_set not in ["electrodes", "alpha", "anatomical_regions"]:
         raise ValueError(f"Unsupported feature set: {feature_set}")
-    root = Path(prepared_path)
+    if prepared_path is None:
+        resource_path = files("meditation_eeg_kit").joinpath(
+            "data/ds001787/v2"
+        )
+        return _load_dataset_directory(resource_path, feature_set)
+    return _load_dataset_directory(Path(prepared_path), feature_set)
+
+
+def _load_dataset_directory(
+    root: Path | Traversable, feature_set: str
+) -> DatasetBundle:
+    """We validate and assemble the prepared CSV tables from one directory.
+
+    Args:
+        root: Directory containing the three prepared CSV tables.
+        feature_set: Requested named predictor group.
+
+    Returns:
+        Validated predictors, labels, metadata and feature definitions.
+    """
     predictors = read_table(root / "predictors.csv")
     labels = read_table(root / "labels.csv")
     metadata = read_table(root / "metadata.csv")
@@ -139,3 +166,49 @@ def load_dataset(
         feature_dictionary=dictionary,
         description="OpenNeuro ds001787 self-reported state dominance.",
     )
+
+
+def load_personal_calibration_split(
+    bundle: DatasetBundle,
+) -> pd.DataFrame:
+    """We return the versioned chronological 287/133 evaluation assignment.
+
+    Args:
+        bundle: Prepared package data whose probe identifiers are to be split.
+
+    Returns:
+        Table indexed by probe ID with `split` and `validation_group` columns.
+
+    Raises:
+        DatasetValidationError: The assignment does not match this dataset.
+
+    Notes:
+        We keep all rows from each identity in chronological personal
+        calibration. The first 287 assigned rows train per-identity models.
+        The later 133 rows form the fixed held-out benchmark. This historical
+        benchmark is provided to reproduce the project result. It is not a
+        general-purpose split recommendation.
+    """
+    resource = files("meditation_eeg_kit").joinpath(
+        "data/ds001787/v2/personal_calibration_split.csv"
+    )
+    with resource.open("rb") as stream:
+        assignments = pd.read_csv(stream).set_index("probe_id")
+    if assignments.index.has_duplicates:
+        raise DatasetValidationError("Split assignment has duplicate probes.")
+    if not assignments.index.isin(bundle.data.index).all():
+        raise DatasetValidationError(
+            "Split assignment does not match the bundled dataset."
+        )
+    if set(assignments.columns) != {"validation_group", "split"}:
+        raise DatasetValidationError("Split assignment columns are invalid.")
+    if assignments.split.value_counts().to_dict() != {
+        "train": 287,
+        "test": 133,
+    }:
+        raise DatasetValidationError("Split assignment row counts changed.")
+    if not assignments.validation_group.equals(
+        bundle.metadata.loc[assignments.index, "validation_group"]
+    ):
+        raise DatasetValidationError("Split identity groups do not match.")
+    return assignments

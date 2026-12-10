@@ -1,4 +1,6 @@
 Package source code is licensed under MIT. See LICENSE.
-The upstream OpenNeuro ds001787 dataset declares CC0. Its attribution and
-scientific provenance remain separate from the package source-code license.
-No raw dataset or TNC encoder is included in this distribution.
+The upstream OpenNeuro ds001787 dataset declares CC0. The prepared CSV tables
+in `src/meditation_eeg_kit/data/ds001787/v2` are derived from that dataset.
+Dataset authors are Arnaud Delorme and Tracy Brandmeyer. Dataset DOI:
+10.18112/openneuro.ds001787.v1.1.1. Package source code remains under MIT.
+No raw EEG files or TNC encoder are included in this distribution.
