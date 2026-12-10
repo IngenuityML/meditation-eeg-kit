@@ -2,6 +2,8 @@
 
 Implemented: build metadata, import package, command-line version reporting,
 typed bundle, strict prepared-table loading, feature naming and dictionaries.
+Explicit TNC configuration, schema and encoder placeholders are available.
+Training and inference deliberately raise an unimplemented exception.
 
 Scaffold only: raw downloads, behavioral parsing, alignment, channel handling,
 artifact reconstruction, signal windows, feature extraction, quality audits,

@@ -2,7 +2,7 @@
 
 A dataset-specific package scaffold for OpenNeuro ds001787. The current
 implementation loads an existing prepared CSV bundle. Raw EEG preprocessing,
-verified downloads and TNC integration have not yet been ported from the
+verified downloads and TNC computation have not yet been ported from the
 research project. This scaffold does not claim to reproduce that pipeline.
 
 ## Installation
@@ -59,3 +59,9 @@ python -m twine check dist/*
 See `docs/architecture.md`, `docs/data_contract.md` and
 `docs/implementation_status.md`. Automated development releases are published after successful main pushes.
 See `docs/publishing.md`.
+
+## TNC interfaces
+
+Version 0.1.0 includes explicit TNC placeholders. Training and inference
+raise `TNCNotImplementedError`. No embeddings or model are included.
+See `docs/tnc.md`. The prepared-table loader remains functional.

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "meditation-eeg-kit"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Audited, explainable EEG tables for OpenNeuro ds001787"
 readme = "README.md"
 requires-python = ">=3.11"
