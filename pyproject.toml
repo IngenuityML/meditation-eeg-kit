@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.26"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,12 +8,19 @@ version = "0.1.0.dev0"
 description = "Audited, explainable EEG tables for OpenNeuro ds001787"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-NOTICE.txt"]
 dependencies = ["numpy>=1.26", "pandas>=2.1"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering",
 ]
+
+[project.urls]
+Homepage = "https://github.com/IngenuityML/meditation-eeg-kit"
+Repository = "https://github.com/IngenuityML/meditation-eeg-kit"
+Issues = "https://github.com/IngenuityML/meditation-eeg-kit/issues"
 
 [project.optional-dependencies]
 preprocessing = ["mne>=1.6", "scipy>=1.11", "scikit-learn>=1.4"]

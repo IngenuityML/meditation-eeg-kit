@@ -8,6 +8,8 @@ research project. This scaffold does not claim to reproduce that pipeline.
 ## Installation
 
 ```sh
+python -m pip install --pre meditation-eeg-kit
+# For local development
 python -m pip install -e .
 ```
 
@@ -55,4 +57,5 @@ python -m twine check dist/*
 ```
 
 See `docs/architecture.md`, `docs/data_contract.md` and
-`docs/implementation_status.md`. Nothing has been published to PyPI.
+`docs/implementation_status.md`. Automated development releases are published after successful main pushes.
+See `docs/publishing.md`.

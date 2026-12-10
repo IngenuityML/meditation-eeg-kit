@@ -9,5 +9,5 @@ split construction, source checksums and raw-pipeline orchestration.
 
 Before release: migrate and test the corrected parser and all scientific
 stages, replace implicit research paths with explicit configuration, freeze
-the feature contract, select a source-code license, validate wheel installation,
+the feature contract, validate wheel installation,
 and verify dataset attribution. No TNC encoder or data is included.
